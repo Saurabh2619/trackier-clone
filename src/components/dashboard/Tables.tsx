@@ -18,9 +18,9 @@ const campaignCols: Column<Campaign>[] = [
       </span>
     ),
   },
-  { key: "geo", label: "GEO", render: (c) => c.geo },
-  { key: "model", label: "Model", render: (c) => c.model },
-  { key: "status", label: "Status", render: (c) => <StatusPill status={c.status} /> },
+  { key: "geo", label: "GEO", csv: (c) => c.geo, render: (c) => c.geo },
+  { key: "model", label: "Model", csv: (c) => c.model, render: (c) => c.model },
+  { key: "status", label: "Status", csv: (c) => c.status, render: (c) => <StatusPill status={c.status} /> },
   { key: "clicks", label: "Clicks", align: "right", sort: (c) => c.clicks, render: (c) => fmtInt(c.clicks) },
   { key: "conv", label: "Conversions", align: "right", sort: (c) => c.conversions, render: (c) => fmtInt(c.conversions) },
   {
@@ -28,6 +28,7 @@ const campaignCols: Column<Campaign>[] = [
     label: "CR%",
     align: "right",
     sort: (c) => cr(c.conversions, c.clicks),
+    csv: (c) => Number(cr(c.conversions, c.clicks).toFixed(2)),
     render: (c) => fmtPct(cr(c.conversions, c.clicks)),
   },
   { key: "payout", label: "Payout", align: "right", sort: (c) => c.payout, render: (c) => fmtMoney(c.payout) },
@@ -36,6 +37,7 @@ const campaignCols: Column<Campaign>[] = [
     label: "Earning",
     align: "right",
     sort: (c) => c.revenue - c.payout,
+    csv: (c) => Number((c.revenue - c.payout).toFixed(2)),
     render: (c) => <span className="font-semibold text-ink">{fmtMoney(c.revenue - c.payout)}</span>,
   },
 ];
@@ -57,8 +59,8 @@ const affiliateCols: Column<Affiliate>[] = [
   { key: "id", label: "ID", sort: (a) => a.id, render: (a) => <span className="text-ink/50">#{a.id}</span> },
   { key: "name", label: "Affiliate", sort: (a) => a.name, render: (a) => <span className="font-semibold text-ink">{a.name}</span> },
   { key: "manager", label: "Manager", sort: (a) => a.manager, render: (a) => a.manager },
-  { key: "country", label: "Country", render: (a) => a.country },
-  { key: "status", label: "Status", render: (a) => <StatusPill status={a.status} /> },
+  { key: "country", label: "Country", csv: (a) => a.country, render: (a) => a.country },
+  { key: "status", label: "Status", csv: (a) => a.status, render: (a) => <StatusPill status={a.status} /> },
   { key: "clicks", label: "Clicks", align: "right", sort: (a) => a.clicks, render: (a) => fmtInt(a.clicks) },
   { key: "conv", label: "Conversions", align: "right", sort: (a) => a.conversions, render: (a) => fmtInt(a.conversions) },
   {

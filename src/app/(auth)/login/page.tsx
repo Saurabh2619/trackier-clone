@@ -8,7 +8,7 @@ export default function LoginPage() {
   return (
     <>
       <h1 className="text-3xl font-bold text-ink">Welcome back</h1>
-      <p className="mt-2 mb-8 text-ink-soft">Log in with the email and password you signed up with.</p>
+      <p className="mt-2 mb-8 text-ink-soft">Log in with the email you signed up with, or use the demo account.</p>
       <div className="rounded-xl bg-white p-7 shadow-sm ring-1 ring-ink/5">
         <AuthForm mode="login" />
       </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Urbanist } from "next/font/google";
+import { Suspense } from "react";
+import { NavProgress } from "@/components/enhance/NavProgress";
 import "./globals.css";
 
 const urbanist = Urbanist({
@@ -22,6 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${urbanist.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         {children}
       </body>
     </html>

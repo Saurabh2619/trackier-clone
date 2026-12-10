@@ -13,7 +13,7 @@ export async function getUsername() {
   return session.u;
 }
 
-/** "alisha.bakshi@gmail.com" → "alisha.bakshi" for greetings. */
+/** "alisha.bakshi@gmail.com" → "alisha.bakshi" for greetings; the demo username stays as is. */
 const nameOf = (email: string) => email.split("@")[0];
 
 export async function UserChip() {
@@ -27,7 +27,7 @@ export async function UserChip() {
       <span className="min-w-0">
         <span className="block truncate text-sm font-semibold text-ink">{name}</span>
         <span className="block truncate text-xs text-ink/50" title={email}>
-          {email}
+          {email.includes("@") ? email : "Demo account"}
         </span>
       </span>
     </>

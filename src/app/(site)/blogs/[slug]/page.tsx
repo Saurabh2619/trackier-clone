@@ -6,6 +6,8 @@ import { ArrowRight, ChevronRight, Clock } from "lucide-react";
 import { getPost, posts, type Block } from "@/data/blog";
 import { ButtonLink, Container } from "@/components/ui";
 import { BlogCard, NewsletterPanel } from "@/components/blog/BlogParts";
+import { ReadingProgress } from "@/components/enhance/ReadingProgress";
+import { ShareButtons } from "@/components/enhance/ShareButtons";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -68,6 +70,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
 
   return (
     <>
+      <ReadingProgress target="article" />
       <section className="bg-[#e8eefc] pt-10 pb-14">
         <Container className="max-w-[1100px]!">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-ink/60">
@@ -88,6 +91,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
               <Clock className="size-4" aria-hidden /> {post.readMinutes} min read
             </span>
           </p>
+          <div className="mt-5">
+            <ShareButtons title={post.title} />
+          </div>
         </Container>
       </section>
 
@@ -95,9 +101,13 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
         <img src={post.img} alt={post.title} className="-mt-6 aspect-video w-full rounded-xl object-cover shadow-lg" />
 
         <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <article>
+          <article id="article">
             <p className="mb-6 text-xl leading-relaxed text-ink">{post.excerpt}</p>
             <Body blocks={post.body} />
+            <div className="mt-10 border-t border-ink/10 pt-6">
+              <p className="mb-3 font-semibold text-ink">Found this useful? Pass it on.</p>
+              <ShareButtons title={post.title} />
+            </div>
           </article>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">

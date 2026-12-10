@@ -32,6 +32,15 @@ const cookieOptions = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_ACCOUNTS = 10;
 
+/**
+ * Built-in demo login for reviewers: username "admin-test".
+ * Only its scrypt salt + hash live in the code, never the password itself.
+ * This is a demo shortcut; a real product would keep accounts in a database.
+ */
+const DEMO_USER = "admin-test";
+const DEMO_SALT = "5cffb148e16092824fa680571b14805d";
+const DEMO_HASH = "8c2aed33c6ea3acd6558abc1f015783ac9efea4b0f917597efc2d8711baacd66";
+
 /** All accounts saved in this browser. Older single-account cookies (and User ID accounts) are skipped. */
 function readAccounts(token: string | undefined): Account[] {
   const data = decode<{ accounts?: Account[] }>(token);
@@ -83,12 +92,20 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
 }
 
 export async function login(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  // The field accepts an email, or the demo username.
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const fields = { email };
 
-  const store = await cookies();
-  const account = readAccounts(store.get(ACCOUNT_COOKIE)?.value).find((a) => a.u === email);
+  let account: Account | undefined;
+  if (email === DEMO_USER) {
+    account = { u: DEMO_USER, salt: DEMO_SALT, hash: DEMO_HASH };
+  } else if (!EMAIL_RE.test(email)) {
+    return { error: "Please enter a valid email address.", fields };
+  } else {
+    const store = await cookies();
+    account = readAccounts(store.get(ACCOUNT_COOKIE)?.value).find((a) => a.u === email);
+  }
   if (!account) {
     return { error: "No account with this email in this browser. Please sign up first.", fields };
   }

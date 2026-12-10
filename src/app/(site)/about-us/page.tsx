@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Cable, CircleUserRound, Lightbulb, RefreshCcwDot, ShieldCheck } from "lucide-react";
 import { GrowingTabs } from "@/components/about/GrowingTabs";
 import { Container } from "@/components/ui";
+import { CountUp } from "@/components/enhance/CountUp";
 import { aboutNumbers, leaders, milestones, whyChoose } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ export default function AboutPage() {
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {aboutNumbers.map((n) => (
               <li key={n.label} className="rounded-md bg-[#f2f2f2] px-8 py-9">
-                <p className="text-3xl font-medium text-[#f2446e]">{n.value}</p>
+                <p className="text-3xl font-medium text-[#f2446e]"><CountUp value={n.value} /></p>
                 <p className="text-3xl text-ink">{n.label}</p>
               </li>
             ))}

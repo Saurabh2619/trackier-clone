@@ -1,15 +1,43 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUp, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Search } from "lucide-react";
 
 export type Column<T> = {
   key: string;
   label: string;
   align?: "right";
   sort?: (row: T) => number | string;
+  /** Plain value for the CSV export; falls back to the sort value. */
+  csv?: (row: T) => number | string;
   render: (row: T) => ReactNode;
 };
+
+/** Quote a CSV cell; text starting with = + - @ gets a ' so spreadsheets don't run it as a formula. */
+function cell(v: number | string | undefined) {
+  if (v === undefined) return "";
+  if (typeof v === "number") return String(v);
+  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
+function downloadCsv<T>(rows: T[], columns: Column<T>[], name: string) {
+  const lines = [
+    columns.map((c) => cell(c.label)).join(","),
+    ...rows.map((r) => columns.map((c) => cell((c.csv ?? c.sort)?.(r))).join(",")),
+  ];
+  // BOM so Excel opens it as UTF-8.
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), {
+    href: url,
+    download: `${name}-${new Date().toLocaleDateString("en-CA")}.csv`, // local YYYY-MM-DD
+  });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 
 /** Client table with a search box, a status filter and sortable columns. */
 export function FilterTable<T extends { status: string }>({
@@ -76,6 +104,15 @@ export function FilterTable<T extends { status: string }>({
         <p className="ml-auto text-sm text-ink/50">
           {shown.length} of {rows.length} {noun}
         </p>
+        <button
+          type="button"
+          onClick={() => downloadCsv(shown, columns, noun)}
+          disabled={shown.length === 0}
+          className="inline-flex items-center gap-2 rounded-md bg-navy-btn px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-50"
+        >
+          <Download className="size-4" aria-hidden />
+          Export CSV
+        </button>
       </div>
 
       <div className="overflow-x-auto">

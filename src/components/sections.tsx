@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static assets copied from trackier.com, served as-is */
 import { ArrowRight, Check, Plus } from "lucide-react";
+import { CountUp } from "./enhance/CountUp";
 import { clientLogos, g2Badges, ratings, testimonials, type Faq } from "@/data/site";
 import { TestimonialSlider } from "./TestimonialSlider";
 import { ButtonLink, Container } from "./ui";
@@ -61,7 +62,7 @@ export function AccoladesPanel() {
               {ratings.map((r, i) => (
                 <li key={r.site} className={`px-5 text-center leading-tight ${i ? "border-l border-brand-500" : ""}`}>
                   <p className="text-lg font-bold text-white">
-                    {r.score}/{r.outOf}
+                    <CountUp value={r.score} />/{r.outOf}
                   </p>
                   <p className="text-base font-semibold text-[#ffc400]">{r.site}</p>
                 </li>

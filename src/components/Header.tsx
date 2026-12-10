@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { company, features, industries, products, resources, type NavLink } from "@/data/site";
+import { openSearch } from "./enhance/CommandPalette";
 import { Logo } from "./Logo";
 import { ButtonLink, Container, SmartLink } from "./ui";
 
@@ -181,6 +182,18 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label="Search the site (Ctrl+K)"
+            title="Search (Ctrl+K)"
+            className={`mr-2 flex items-center gap-2 rounded-full px-3 py-2 ring-1 transition ${
+              dark ? "text-white ring-white/30 hover:bg-white/10" : "text-ink/70 ring-ink/15 hover:text-ink hover:ring-ink/30"
+            }`}
+          >
+            <Search className="size-4" aria-hidden />
+            <kbd className="hidden font-sans text-xs font-semibold xl:block">Ctrl K</kbd>
+          </button>
           <SmartLink href="/login" className={`mr-3 text-lg font-semibold hover:underline ${navText}`}>
             Login
           </SmartLink>
@@ -192,6 +205,14 @@ export function Header() {
           </ButtonLink>
         </div>
 
+        <button
+          type="button"
+          onClick={openSearch}
+          aria-label="Search the site"
+          className={`ml-auto grid size-10 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
+        >
+          <Search className="size-5" aria-hidden />
+        </button>
         <button
           type="button"
           className={`grid size-10 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
