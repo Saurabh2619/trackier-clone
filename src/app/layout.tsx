@@ -23,7 +23,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${urbanist.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
+      {/* suppressHydrationWarning: extensions such as ColorZilla add attributes to <body> before React loads. */}
+      <body className="flex min-h-full flex-col font-sans" suppressHydrationWarning>
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>

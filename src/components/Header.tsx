@@ -129,7 +129,7 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-50 transition-shadow ${dark ? "bg-navy" : "bg-white"} ${scrolled ? "shadow-md shadow-ink/10" : ""}`}>
-      <Container className="flex h-[83px] items-center justify-between gap-6">
+      <Container className="flex h-[83px] items-center justify-between gap-3 sm:gap-6">
         <Logo className={`h-[24px] ${dark ? "brightness-0 invert" : ""}`} />
 
         <nav
@@ -209,13 +209,13 @@ export function Header() {
           type="button"
           onClick={openSearch}
           aria-label="Search the site"
-          className={`ml-auto grid size-10 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
+          className={`ml-auto grid size-10 shrink-0 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
         >
           <Search className="size-5" aria-hidden />
         </button>
         <button
           type="button"
-          className={`grid size-10 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
+          className={`grid size-10 shrink-0 place-items-center rounded-lg ring-1 lg:hidden ${dark ? "text-white ring-white/30" : "ring-ink/10"}`}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"

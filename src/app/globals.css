@@ -114,13 +114,17 @@ body {
 
 /* Hero fox: three hops along the ground, then a leap onto the dashboard.
    Percentages are of the fox's own size, so the path scales with the screen. */
-.hero-fox {
-  transform-origin: 50% 100%;
-  animation: fox-hop 2.4s cubic-bezier(0.45, 0, 0.55, 1) 0.45s both;
-}
-.hero-fox-idle {
-  transform-origin: 40% 100%;
-  animation: fox-breathe 3.2s ease-in-out 3s infinite;
+.hero-dash,
+.hero-fox { opacity: 0; }
+.hero-fox { transform-origin: 50% 100%; }
+.hero-fox-idle { transform-origin: 40% 100%; }
+/* HeroVisual sets data-play once the picture is on screen. */
+.hero-visual[data-play] .hero-dash { animation: fade-up 0.7s ease-out both; }
+.hero-visual[data-play] .hero-fox { animation: fox-hop 2.4s cubic-bezier(0.45, 0, 0.55, 1) 0.45s both; }
+.hero-visual[data-play] .hero-fox-idle { animation: fox-breathe 3.2s ease-in-out 3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-dash,
+  .hero-fox { opacity: 1; }
 }
 @keyframes fox-hop {
   0%   { translate: -150% 150%; rotate: -6deg; scale: 1; opacity: 0; }
@@ -146,4 +150,11 @@ body {
 @keyframes fox-breathe {
   0%, 100% { transform: none; }
   50% { transform: scale(1.012, 1.025) rotate(-0.6deg); }
+}
+
+/* Belt and braces: nothing may make the page scroll sideways on small screens.
+   `clip` (unlike `hidden`) does not create a scroll container, so sticky headers keep working. */
+html,
+body {
+  overflow-x: clip;
 }
