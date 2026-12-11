@@ -111,3 +111,39 @@ body {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
 }
+
+/* Hero fox: three hops along the ground, then a leap onto the dashboard.
+   Percentages are of the fox's own size, so the path scales with the screen. */
+.hero-fox {
+  transform-origin: 50% 100%;
+  animation: fox-hop 2.4s cubic-bezier(0.45, 0, 0.55, 1) 0.45s both;
+}
+.hero-fox-idle {
+  transform-origin: 40% 100%;
+  animation: fox-breathe 3.2s ease-in-out 3s infinite;
+}
+@keyframes fox-hop {
+  0%   { translate: -150% 150%; rotate: -6deg; scale: 1; opacity: 0; }
+  4%   { opacity: 1; }
+  /* hop 1 */
+  9%   { translate: -138% 112%; rotate: -9deg; scale: 0.96 1.05; }
+  17%  { translate: -125% 150%; rotate: 5deg; scale: 1.12 0.86; }
+  21%  { translate: -125% 150%; rotate: 0deg; scale: 0.95 1.07; }
+  /* hop 2 */
+  27%  { translate: -110% 118%; rotate: -8deg; scale: 0.97 1.04; }
+  35%  { translate: -95% 150%; rotate: 5deg; scale: 1.1 0.88; }
+  39%  { translate: -95% 150%; rotate: 0deg; scale: 0.95 1.07; }
+  /* hop 3 */
+  45%  { translate: -82% 124%; rotate: -7deg; scale: 0.97 1.03; }
+  53%  { translate: -68% 150%; rotate: 4deg; scale: 1.14 0.84; }
+  59%  { translate: -68% 150%; rotate: -4deg; scale: 0.92 1.1; }
+  /* the leap */
+  74%  { translate: -28% -22%; rotate: -12deg; scale: 0.98 1.03; }
+  88%  { translate: 0% 0%; rotate: 3deg; scale: 1.06 0.93; }
+  95%  { translate: 0% 0%; rotate: -1deg; scale: 0.99 1.02; }
+  100% { translate: 0% 0%; rotate: 0deg; scale: 1; opacity: 1; }
+}
+@keyframes fox-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.012, 1.025) rotate(-0.6deg); }
+}

@@ -33,14 +33,18 @@ export function Hero() {
           </div>
         </div>
         <div className="animate-fade-up relative [animation-delay:150ms] lg:-mt-10">
+          {/* The fox is a separate cut-out so it can hop in and land on the dashboard. */}
           <img
-            src="/assets/home/hero-fox-dashboard.avif"
+            src="/assets/home/hero-dashboard.webp"
             alt="Dashboard Overview - Partner Marketing Platform"
-            width={768}
-            height={526}
+            width={1657}
+            height={1134}
             fetchPriority="high"
             className="h-auto w-full"
           />
+          <div className="hero-fox-idle pointer-events-none absolute left-0 top-0 z-10 w-[31.38%]">
+            <img src="/assets/home/hero-fox.webp" alt="" width={520} height={441} className="hero-fox h-auto w-full" />
+          </div>
         </div>
       </Container>
     </section>
