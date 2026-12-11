@@ -16,7 +16,7 @@ export const searchIndex: SearchItem[] = [
     ["Careers", "/career", "Open positions and perks"],
     ["Newsroom", "/newsroom", "Events and press coverage"],
     ["Blog", "/blogs", "Articles and guides"],
-    ["Login", "/login", "Demo login: admin-test"],
+    ["Login", "/login", "Log in to your dashboard"],
     ["Sign up", "/signup", "Create an account"],
     ["Dashboard", "/dashboard", "Campaigns, affiliates, reports"],
   ].map(([title, href, hint]) => ({ title, href, hint, group: "Pages" })),

@@ -11,9 +11,6 @@ const rules = [
   { label: "1 special character", test: (p: string) => /[^A-Za-z0-9]/.test(p) },
 ];
 
-/** Public demo login for reviewers (shared openly, so it is fine in client code). The server stores only its hash. */
-const DEMO = { user: "admin-test", password: "Admin123@#" };
-
 const inputCls =
   "w-full rounded-md border border-ink/15 bg-white px-3.5 py-2.5 text-ink outline-none transition placeholder:text-ink/35 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20";
 
@@ -23,14 +20,12 @@ function PasswordInput({
   value,
   onChange,
   autoComplete,
-  defaultValue,
 }: {
   name: string;
   label: string;
   value?: string;
   onChange?: (v: string) => void;
   autoComplete: string;
-  defaultValue?: string;
 }) {
   const [show, setShow] = useState(false);
   const id = useId();
@@ -47,7 +42,6 @@ function PasswordInput({
           required
           autoComplete={autoComplete}
           value={value}
-          defaultValue={defaultValue}
           onChange={onChange ? (e) => onChange(e.target.value) : undefined}
           className={`${inputCls} pr-11`}
         />
@@ -69,26 +63,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(isSignup ? signup : login, {});
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  // Bumped by "Use demo account" so the uncontrolled login fields re-mount with demo values.
-  const [demo, setDemo] = useState(false);
 
   return (
     <form action={action} className="space-y-5">
-      {!isSignup && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-mint/40 bg-mint-50 px-3.5 py-3 text-sm">
-          <span className="text-ink-soft">
-            Reviewing this project? Demo login: <b className="text-ink">{DEMO.user}</b>
-          </span>
-          <button
-            type="button"
-            onClick={() => setDemo(true)}
-            className="rounded-[5px] bg-forest px-3 py-1.5 font-semibold text-white transition hover:bg-ink"
-          >
-            Use demo account
-          </button>
-        </div>
-      )}
-
       <label className="block">
         <span className="mb-1.5 block text-sm font-semibold text-ink">
           {isSignup ? "Email" : "Email or Username"}
@@ -99,8 +76,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           required
           maxLength={254}
           autoComplete={isSignup ? "email" : "username"}
-          defaultValue={demo ? DEMO.user : state.fields?.email}
-          key={`${demo}-${state.fields?.email}`}
+          defaultValue={state.fields?.email}
+          key={state.fields?.email}
           placeholder={isSignup ? "you@gmail.com" : "you@gmail.com or username"}
           className={inputCls}
         />
@@ -136,11 +113,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </>
       ) : (
         <PasswordInput
-          key={String(demo)}
           name="password"
           label="Password"
           autoComplete="current-password"
-          defaultValue={demo ? DEMO.password : undefined}
         />
       )}
 
