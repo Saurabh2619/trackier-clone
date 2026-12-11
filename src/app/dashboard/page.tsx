@@ -47,7 +47,7 @@ export default function DashboardPage() {
         <div aria-hidden className="absolute -right-4 -bottom-16 size-36 rounded-full bg-mint/30" />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
         {/* Stat tiles */}
         <section aria-label="Key numbers" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {statTiles.map((s) => {
@@ -118,7 +118,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <TopCampaigns />
         <TopAffiliates />
       </div>
