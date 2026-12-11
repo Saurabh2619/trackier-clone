@@ -106,7 +106,9 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    // Lock page scroll on <html>, not <body>: html has overflow-x: clip, so overflow on body would turn
+    // body into its own scroll box and the sticky header would jump back to the top of the page.
+    document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
   }, [mobileOpen]);
 
   const trigger = (id: MenuId, label: string) => (
